@@ -1,0 +1,5 @@
+import type { MetadataRoute } from 'next';
+export default function robots(): MetadataRoute.Robots {
+  const base = process.env.APP_BASE_URL || 'https://youracademy.com.bd';
+  return { rules: { userAgent: '*', allow: '/', disallow: ['/dashboard', '/bookmarks', '/profile', '/payment/'] }, sitemap: `${base}/sitemap.xml` };
+}
